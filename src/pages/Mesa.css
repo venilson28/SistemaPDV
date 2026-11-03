@@ -1,0 +1,70 @@
+.mesa{
+  display: flex;
+  flex-direction: column;
+  padding:50px;
+}
+.mesa-header{
+  height: 60px;
+  display: flex;
+  justify-content: estart;
+  align-items: center;
+  margin-bottom: var(--espaco);
+
+  padding: 0px 15px;
+
+  gap: var(--espaco);
+  border-radius: var(--raio);
+
+}
+.btn-nova-mesa{
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: var(--espaco);
+  padding: 10px 15px;
+  background-color: var(--fundo-principal);
+  color: var(--texto-principal);
+border: solid 2px var(---cor--borda);
+border: solid 1px rgba(0, 0, 0, 0.106);
+  border-radius: var(--raio);
+  transition: background-color 0.2s, transform 0.2s;
+  margin-left: auto;
+}
+.btn-nova-mesa:hover{
+  background-color: var(--cor-principal);
+  color: var(--cor-icone-ativo);
+  transform: translateY(-2px);
+}
+.btn-pedido:hover{
+  background-color: var(--cor-principal);
+  color: var(--cor-icone-ativo);
+  transform: translateY(-2px);
+}
+
+.btn-pedido{
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: var(--espaco);
+  padding: 10px 15px;
+  background-color: var(--fundo-principal);
+  color: var(--teexto-principal);
+border: solid 1px rgba(0, 0, 0, 0.106);
+
+  border-radius: var(--raio);
+  transition: background-color 0.2s, transform 0.2s;
+}
+
+.mesa-container {
+  width: 100%;
+  min-height: 100%;
+ 
+  
+  padding: var(--espaco);
+  display: grid;
+  grid-template-columns: repeat(auto-fill, 208px);
+  gap: var(--espaco);
+  align-content: start;
+
+
+}

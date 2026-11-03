@@ -1,0 +1,11 @@
+.conteudo {
+  margin-top: 90px; /* Mantém o espaço para o Header no topo */
+  margin-left: 0; /* Removido o recuo da esquerda */
+  width: 100%; /* Ocupa toda a largura disponível */
+  height: calc(100vh - 90px); /* Ajustado para descontar apenas o Header */
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding-right: 6px;
+  box-sizing: border-box;
+  scrollbar-width: thin;
+}

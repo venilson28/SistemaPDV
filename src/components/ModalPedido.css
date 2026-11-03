@@ -1,0 +1,235 @@
+/* Fundo escuro cobrindo a tela toda */
+.overlay-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba(15, 23, 42, 0.7);
+  backdrop-filter: blur(4px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+}
+
+/* O card do modal ocupando cerca de 90% a 95% da tela */
+.modal-pedido {
+  width: 92vw;          /* Ocupa 92% da largura da janela */
+  max-width: 1400px;    /* Limite máximo para não ficar gigante em monitores ultrawide */
+  height: 90vh;         /* Ocupa 90% da altura da janela */
+  max-height: 900px;    /* Altura máxima limite */
+  background-color: #ffffff !important;
+  border-radius: 20px;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.35);
+  padding: 30px;
+  box-sizing: border-box;
+  overflow-y: auto;     /* Permite rolar caso o conteúdo interno seja muito longo */
+}
+
+/* Cabeçalho do modal */
+.modal-pedido .header-pedido {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 25px;
+  border-bottom: 1px solid var(--cor-borda, #e2e8f0);
+  padding-bottom: 20px;
+}
+
+.modal-pedido .numero h3 {
+  margin: 0;
+  color: var(--cor-texto, #2d3748);
+  font-size: 1.6rem;
+}
+
+.modal-pedido .numero h4 {
+  margin: 4px 0 0 0;
+  font-size: 0.95rem;
+  color: #718096;
+}
+
+.modal-pedido .acoes-direita {
+  display: flex;
+  gap: 15px;
+  align-items: center;
+}
+
+.modal-pedido .input-cliente {
+  padding: 10px 16px;
+  border: 1px solid var(--cor-borda, #cbd5e0);
+  border-radius: 12px;
+  outline: none;
+  font-size: 1rem;
+  width: 280px;
+  transition: border-color 0.2s;
+}
+
+.modal-pedido .input-cliente:focus {
+  border-color: var(--cor-principal);
+}
+
+.modal-pedido .btn-close {
+  background: #e53e3e;
+  color: #ffffff;
+  border: none;
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  font-size: 1.1rem;
+  font-weight: bold;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s;
+}
+
+.modal-pedido .btn-close:hover {
+  background: #c53030;
+}
+
+/* Corpo e Menu de Categorias */
+.modal-pedido .body-pedido {
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+  flex: 1;
+  justify-content: space-between;
+}
+
+.modal-pedido .itens-pedido {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  flex: 1;
+}
+
+.modal-pedido .menu-categorias {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  padding: 8px 0;
+  background: transparent;
+  border: none;
+}
+
+.modal-pedido .menu-categorias ul {
+  list-style: none;
+  display: flex;
+  margin: 0;
+  padding: 0;
+  gap: 20px;
+}
+
+.modal-pedido .menu-categorias li {
+  margin: 0;
+}
+
+/* Botões do menu (estilo abas soltas) */
+.modal-pedido .menu-categorias button {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  font-size: 1.05rem;
+  color: #718096;
+  font-weight: 500;
+  padding: 12px 22px;
+  display: inline-block;
+  transition: all 0.2s ease;
+  border-radius: 30px;
+}
+
+.modal-pedido .menu-categorias button:hover {
+  color: var(--cor-texto, #2d3748);
+}
+
+/* Efeito ACTIVE: A pílula colorida */
+.modal-pedido .menu-categorias button.active {
+  background-color: var(--cor-principal) !important;
+  color: #ffffff !important;
+  font-weight: 600;
+  padding: 12px 24px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+/* Conteúdo e Cards de Itens */
+.modal-pedido .conteudo-categoria {
+  flex: 1;
+  overflow-y: auto;
+}
+
+.modal-pedido .lista-itens {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.modal-pedido .card-item {
+  border: solid 1px rgba(0, 0, 0, 0.1);
+  border-radius: 14px;
+  padding: 20px;
+  width: 240px;
+  background: #f8fafc;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  transition: all 0.2s;
+  cursor: pointer;
+}
+
+.modal-pedido .card-item:hover {
+  border-color: var(--cor-principal);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
+}
+
+.modal-pedido .card-item h4 {
+  margin: 0;
+  color: var(--cor-texto, #2d3748);
+  font-size: 1.1rem;
+}
+
+.modal-pedido .card-item p {
+  margin: 0;
+  font-size: 0.9rem;
+  color: #718096;
+}
+
+.modal-pedido .card-item span {
+  font-weight: bold;
+  color: var(--cor-principal);
+  font-size: 1.15rem;
+  margin-top: 6px;
+}
+
+/* Resumo e Total do Pedido alinhado embaixo */
+.modal-pedido .resumo-pedido {
+  border-top: 1px solid var(--cor-borda, #e2e8f0);
+  padding-top: 20px;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.modal-pedido .total {
+  display: flex;
+  gap: 15px;
+  align-items: center;
+  background: #f8fafc;
+  padding: 14px 28px;
+  border-radius: 12px;
+}
+
+.modal-pedido .total h4 {
+  margin: 0;
+  font-size: 1.2rem;
+  color: #718096;
+}
+
+.modal-pedido .total p {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: var(--cor-principal);
+}
