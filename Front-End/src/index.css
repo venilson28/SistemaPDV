@@ -1,0 +1,196 @@
+/* ============ VARIÁVEIS ============ */
+:root {
+  /* cores */
+  --cor-principal: #0e7490;
+  --cor-principal-escura: #155e75;
+  --cor-destaque: #ea8a1a;
+  --cor-fundo: #f4f6f8;
+  --cor-card: #ffffff;
+  --cor-texto: #1e293b;
+  --cor-texto-suave: #64748b;
+  --cor-borda: #e2e8f0;
+  --cor-icone: #0e7490;
+  --cor-icone-hover: #ea8a1a;
+  --cor-icone-ativo: #ffffff;
+  --sombra: 0 1px 3px rgba(15, 23, 42, 0.08);
+
+    /* controles (botões, campos de busca, inputs) */
+  --altura-controle: 35px;
+  --padding-controle: 0 14px;
+
+
+  /* status */
+  --cor-livre: #106966;
+  --cor-ocupada: #dc2626;
+  --cor-reservada: #d97706;
+
+  /* layout */
+  --espaco: 10px;
+  --largura-menu: 70px;
+  --altura-header: 100px;
+  --raio: 8px;
+    --margem-pagina: 50px;
+
+  /* fonte */
+  --fonte: 'Inter', system-ui, -apple-system, 'Segoe UI', Arial, sans-serif;
+
+  /* tamanhos de texto (fluidos: mínimo, ideal, máximo) */
+  --texto-xs: clamp(0.70rem, 0.66rem + 0.20vw, 0.80rem);
+  --texto-sm: clamp(0.80rem, 0.76rem + 0.25vw, 0.90rem);
+  --texto-md: clamp(0.80rem, 0.775rem + 0.20vw, 0.80rem);
+  --texto-lg: clamp(1.05rem, 0.95rem + 0.50vw, 1.30rem);
+  --texto-xl: clamp(1.30rem, 1.10rem + 1.00vw, 1.40rem);
+  --texto-2xl: clamp(1.60rem, 1.30rem + 1.50vw, 2.40rem);
+}
+
+/* ============ TAMANHO BASE POR TELA ============ */
+html {
+  font-size: 14px;
+  /* celular */
+}
+
+@media (min-width: 768px) {
+
+  /* tablet */
+  html {
+    font-size: 15px;
+  }
+}
+
+@media (min-width: 1024px) {
+
+  /* notebook */
+  html {
+    font-size: 16px;
+  }
+}
+
+@media (min-width: 1440px) {
+
+  /* monitor grande */
+  html {
+    font-size: 17px;
+  }
+}
+
+@media (min-width: 1920px) {
+
+  /* tela full HD+ / TV */
+  html {
+    font-size: 19px;
+  }
+}
+
+/* ============ RESET ============ */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  /* só o .conteudo rola */
+}
+
+body {
+  font-family: var(--fonte);
+  font-size: var(--texto-md);
+  line-height: 1.4;
+  color: var(--cor-texto);
+  background: var(--cor-fundo);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ============ TÍTULOS E TEXTOS ============ */
+h1 {
+  font-size: var(--texto-2xl);
+  font-weight: 700;
+}
+
+h2 {
+  font-size: var(--texto-xl);
+  font-weight: 600;
+}
+
+h3 {
+  font-size: var(--texto-lg);
+  font-weight: 600;
+}
+
+h4 {
+  font-size: var(--texto-md);
+  font-weight: 600;
+}
+
+p {
+  font-size: var(--texto-md);
+}
+
+small {
+  font-size: var(--texto-sm);
+  color: var(--cor-texto-suave);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+  font-size: var(--texto-md);
+  color: var(--cor-texto);
+}
+
+button {
+  cursor: pointer;
+}
+
+ul {
+  list-style: none;
+}
+/* ===== Padrão de controles: mesma altura em tudo ===== */
+.btn,
+.btn-adicionar,
+.btn-nova-mesa,
+.btn-pedido,
+.campo-busca,
+.input-cliente,
+.campo input[type='text'],
+.campo input[type='number'],
+.campo select {
+  height: var(--altura-controle);
+  padding: var(--padding-controle);
+  border-radius: var(--raio);
+  box-sizing: border-box;
+}
+
+/* botões: conteúdo centralizado */
+.btn-adicionar,
+.btn-nova-mesa,
+.btn-pedido {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+/* campo de busca: ícone + input lado a lado */
+.campo-busca {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.campo-busca input {
+  height: 100%;
+  padding: 0;
+}

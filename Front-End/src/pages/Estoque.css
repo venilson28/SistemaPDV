@@ -1,0 +1,168 @@
+.estoque{
+      display: flex;
+  flex-direction: column;
+  padding:50px;
+    background-color: antiquewhite;
+    padding: var(--margem-pagina);
+}
+.pagina-estoque {
+  padding: calc(var(--espaco) * 2.5);
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--espaco) * 2);
+      padding: var(--margem-pagina);
+}
+
+/* ===== Topo: título + busca + botão ===== */
+.topo-estoque {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--espaco);
+  flex-wrap: wrap;
+}
+
+.topo-estoque h2 {
+  color: var(--cor-texto);
+}
+
+.acoes-estoque {
+  display: flex;
+  align-items: center;
+  gap: var(--espaco);
+}
+
+/* ===== Campo de busca ===== */
+.campo-busca {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 280px;
+  padding: 10px 14px;
+  background: var(--cor-card);
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio);
+  color: var(--cor-texto-suave);
+}
+
+.campo-busca:focus-within {
+  border-color: var(--cor-principal);
+}
+
+.campo-busca input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: var(--cor-texto);
+}
+
+.campo-busca input::placeholder {
+  color: var(--cor-texto-suave);
+}
+
+/* ===== Botão adicionar ===== */
+.btn-adicionar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border: none;
+  border-radius: var(--raio);
+  background: var(--cor-principal);
+  color: #fff;
+  font-weight: 600;
+  transition: filter 0.15s, transform 0.1s;
+}
+
+.btn-adicionar:hover {
+  filter: brightness(0.9);
+}
+
+.btn-adicionar:active {
+  transform: scale(0.97);
+}
+
+/* ===== Tabela ===== */
+.tabela-estoque {
+  background: var(--cor-card);
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio);
+  box-shadow: var(--sombra);
+  overflow: hidden;
+}
+
+.linha-estoque {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr 1.2fr;
+  align-items: center;
+  gap: var(--espaco);
+  padding: 14px calc(var(--espaco) * 2);
+  border-bottom: 1px solid var(--cor-borda);
+  color: var(--cor-texto);
+}
+
+.linha-estoque:last-child {
+  border-bottom: none;
+}
+
+.linha-estoque.cabecalho {
+  background: var(--cor-fundo);
+  color: var(--cor-texto-suave);
+  font-size: var(--texto-sm);
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.produto-nome {
+  font-weight: 600;
+}
+
+/* ===== Botões de ação da linha ===== */
+.acoes-linha {
+  display: flex;
+  gap: 8px;
+}
+
+.btn-acao {
+
+border: none;
+  background: transparent;
+  color: var(--cor-texto);
+  font-size: var(--texto-sm);
+  padding-left: 10px;
+}
+
+.btn-acao:hover {
+border: none;
+  color: var(--cor-principal);
+}
+
+.btn-acao.perigo:hover {
+border: none;
+  color: var(--cor-ocupada);
+}
+
+/* ===== Tablet em pé / telas menores ===== */
+@media (max-width: 800px) {
+  .campo-busca {
+    width: 100%;
+  }
+
+  .acoes-estoque {
+    width: 100%;
+ 
+    align-items: center;
+  }
+
+  .linha-estoque {
+    grid-template-columns: 1.5fr 1fr 1fr;
+  }
+
+  /* esconde categoria e preço no aperto */
+  .linha-estoque > :nth-child(2),
+  .linha-estoque > :nth-child(3) {
+    display: none;
+  }
+}
