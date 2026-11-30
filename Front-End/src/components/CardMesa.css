@@ -1,75 +1,116 @@
 .card-mesa {
-  width:340px;
-  height: 180px;
+
+
+  width: 240px;
+  min-height: 135px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: var(--espaco);
-
-  padding: var(--espaco);
-  border-radius: var(--raio);
-
-
- 
-  
+  gap: 6px;
+  padding: 12px;
+  text-align: left;
+  background: color-mix(in srgb, var(--cor-status) 7%, white);
+  border: 1px solid color-mix(in srgb, var(--cor-status) 35%, white);
+  border-top: 6px solid var(--cor-status);
+  border-radius: 8px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
   cursor: pointer;
   transition: transform 0.15s, box-shadow 0.15s;
-  border: solid 1px rgba(5, 5, 5, 0.184);
-  
-  background-color:white; ;
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.118);
-   
-    background-color: transparent;
 }
+
+/* ===== Cor de cada status ===== */
+.card-mesa.livre { --cor-status: var(--cor-livre); }
+.card-mesa.ocupada { --cor-status: var(--cor-ocupada); }
+.card-mesa.reservada { --cor-status: var(--cor-reservada); }
+.card-mesa.aguardando-pagamento { --cor-status: #2563eb; }
 
 .card-mesa:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+  transform: translateY(-3px);
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.14);
 }
 
-.card-mesa-header {
+.card-mesa:focus-visible {
+  outline: 3px solid var(--cor-status);
+  outline-offset: 2px;
+}
+
+/* ===== Topo e rodapé ===== */
+.card-mesa-header,
+.card-mesa-rodape {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: var(--espaco);
+  gap: 8px;
 }
 
-.card-mesa-header h3 {
-  font-size: var(--texto-lg);
-  font-weight: normal;
+.card-mesa-icone {
+  width: 30px;
+  height: 30px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  color: white;
+  background: var(--cor-status);
+  border-radius: 50%;
 }
 
-.card-mesa-header span.status {
-  padding: 2px 8px;
+.card-mesa-icone svg {
+  width: 16px;
+  height: 16px;
+}
+
+.card-mesa .status {
+  padding: 4px 10px;
+  color: white;
+  background: var(--cor-status);
   border-radius: 999px;
-  background: rgba(124, 209, 105, 0.267);
   font-size: var(--texto-xs);
-  font-weight: 100;
-  text-transform: capitalize;
-}
-
-.card-mesa-body p {
-  font-size: var(--texto-xl);
   font-weight: 700;
+  text-transform: uppercase;
 }
 
-/* status */
-.card-mesa.livre {
-  background: var(--cor-livre);
+/* ===== Número da mesa ===== */
+.card-mesa-body {
+  display: flex;
+  justify-content: center;
+  align-items: baseline;
+  gap: 8px;
 }
 
-.card-mesa.ocupada {
-  background: var(--cor-ocupada);
+.card-mesa-rotulo {
+  font-size: var(--texto-md);
+  color: var(--cor-texto-suave);
 }
 
-.card-mesa.reservada {
-  background: var(--cor-reservada);
+.card-mesa-numero {
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--cor-texto);
 }
 
+.card-mesa-rodape {
+  padding-top: 8px;
+  border-top: 1px solid color-mix(in srgb, var(--cor-status) 25%, white);
+  color: var(--cor-status);
+  font-size: var(--texto-md);
+  font-weight: 600;
+}
+
+/* ===== Telas menores ===== */
 @media (max-width: 1024px) {
   .card-mesa {
- width: 230px;
- height: 150px;
+    width: 220px;
+  }
+}
+
+/* Para quem reduz animações no sistema */
+@media (prefers-reduced-motion: reduce) {
+  .card-mesa {
+    transition: none;
   }
 
-}
+  .card-mesa:hover {
+    transform: none;
+  }
+} 

@@ -1,80 +1,99 @@
-.mesa{
+/* ===== Quadro de fora: invisível ===== */
+.mesa {
   display: flex;
   flex-direction: column;
-
-  padding: var(--margem-pagina);
-}
-.mesa-header{
-  height: 60px;
-  display: flex;
-  justify-content: estart;
-  align-items: center;
-  margin-bottom: var(--espaco);
-
-
-
-  gap: var(--espaco);
-  border-radius: var(--raio);
-  
-}
-
-.btn-nova-mesa{
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: var(--espaco);
-  padding: 10px 15px;
-  background-color: var(--cor-principal);
-  color: white;
-border: solid 2px var(---cor--borda);
-border: solid 1px rgba(0, 0, 0, 0.106);
-  border-radius: var(--raio);
-  transition: background-color 0.2s, transform 0.2s;
-  margin-left: auto;
-    
-}
-.btn-nova-mesa:hover{
-  background-color: var(--cor-principal);
-  color: var(--cor-icone-ativo);
-  transform: translateY(-2px);
-}
-.btn-pedido:hover{
-  background-color: var(--cor-principal);
-  color: var(--cor-icone-ativo);
-  transform: translateY(-2px);
-}
-
-.btn-pedido{
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: var(--espaco);
-  padding: 10px 15px;
-  background-color: var(--fundo-principal);
-  color: var(--teexto-principal);
-border: solid 1px rgba(0, 0, 0, 0.106);
-
-  border-radius: var(--raio);
-  transition: background-color 0.2s, transform 0.2s;
-}
-
-.mesa-container {
+  gap: 16px;
   width: 100%;
-  min-height: 100%;
- 
-  
-  padding: var(--espaco);
-  display: grid;
-  grid-template-columns: repeat(auto-fill, 340px);
-  gap: var(--espaco);
-  align-content: start;
-
-
-
+  padding: 0;
+  background: transparent;
+  border: none;
+  box-shadow: none;
 }
-@media (max-width: 1024px) {
+
+/* ===== Quadro 1: topo ===== */
+.mesa-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  padding: 16px 20px;
+  background: var(--cor-card);
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio);
+}
+
+.mesa-header h2 {
+  font-size: var(--texto-xl);
+  font-weight: 600;
+}
+
+/* ===== Botões ===== */
+.btn-nova-mesa,
+.btn-pedido {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio);
+  font-weight: 600;
+}
+
+.btn-nova-mesa {
+  margin-left: auto;
+  background: var(--primary-700);
+  color: white;
+}
+
+.btn-pedido {
+  background: var(--cor-card);
+  color: var(--cor-texto);
+}
+
+.btn-nova-mesa:hover,
+.btn-pedido:hover {
+  background: var(--primary-800);
+  color: white;
+}
+
+/* ===== Quadro 2: mesas ===== */
+.mesa-container {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 14px;
+  align-content: start;
+  width: 100%;
+  padding: 16px 20px;
+  background: var(--cor-card);
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio);
+}
+
+.mesa-container .card-mesa {
+  width: 100%;
+  min-width: 0;
+}
+
+.mesa-container .card-mesa .status {
+  text-align: center;
+  line-height: 1.2;
+}
+
+/* ===== Telas menores ===== */
+@media (max-width: 1200px) {
   .mesa-container {
-    grid-template-columns: repeat(auto-fill, 230px);
-    gap: var(--espaco);
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 1000px) {
+  .mesa-container {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 700px) {
+  .mesa-container {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }

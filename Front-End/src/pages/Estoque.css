@@ -1,35 +1,39 @@
-.estoque{
-      display: flex;
-  flex-direction: column;
-  padding:50px;
-    background-color: antiquewhite;
-    padding: var(--margem-pagina);
-}
-.pagina-estoque {
-  padding: calc(var(--espaco) * 2.5);
-  display: flex;
-  flex-direction: column;
-  gap: calc(var(--espaco) * 2);
-      padding: var(--margem-pagina);
+/* ===== Área da página ===== */
+.estoque {
+  width: 100%;
+  padding: 10px; /* distância do topo e das laterais */
 }
 
-/* ===== Topo: título + busca + botão ===== */
+.pagina-estoque {
+  display: flex;
+  flex-direction: column;
+  gap: 16px; /* espaço entre os quadros */
+  width: 100%;
+}
+
+/* ===== Quadro do topo ===== */
 .topo-estoque {
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
-  gap: var(--espaco);
-  flex-wrap: wrap;
+  gap: 12px;
+  padding: 16px 20px;
+  background: var(--cor-card);
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio);
 }
 
 .topo-estoque h2 {
-  color: var(--cor-texto);
+  font-size: var(--texto-xl);
+  font-weight: 600;
 }
 
 .acoes-estoque {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: var(--espaco);
+  gap: 10px;
 }
 
 /* ===== Campo de busca ===== */
@@ -38,15 +42,16 @@
   align-items: center;
   gap: 8px;
   width: 280px;
-  padding: 10px 14px;
+  max-width: 100%;
+  padding: 0 12px;
   background: var(--cor-card);
-  border: 1px solid var(--cor-borda);
+  border: 1px solid var(--cor-borda-campo);
   border-radius: var(--raio);
   color: var(--cor-texto-suave);
 }
 
 .campo-busca:focus-within {
-  border-color: var(--cor-principal);
+  border-color: var(--primary-600);
 }
 
 .campo-busca input {
@@ -55,7 +60,7 @@
   border: none;
   outline: none;
   background: transparent;
-  color: var(--cor-texto);
+  font-size: var(--texto-md);
 }
 
 .campo-busca input::placeholder {
@@ -65,53 +70,56 @@
 /* ===== Botão adicionar ===== */
 .btn-adicionar {
   display: flex;
+  justify-content: center;
   align-items: center;
   gap: 8px;
-  padding: 10px 16px;
+  padding: 0 14px;
   border: none;
   border-radius: var(--raio);
-  background: var(--cor-principal);
+  background: var(--primary-700);
   color: #fff;
+  font-size: var(--texto-md);
   font-weight: 600;
-  transition: filter 0.15s, transform 0.1s;
+  cursor: pointer;
 }
 
 .btn-adicionar:hover {
-  filter: brightness(0.9);
+  background: var(--primary-800);
 }
 
-.btn-adicionar:active {
-  transform: scale(0.97);
-}
-
-/* ===== Tabela ===== */
+/* ===== Quadro da tabela ===== */
 .tabela-estoque {
+  width: 100%;
+  padding: 8px 16px;
   background: var(--cor-card);
   border: 1px solid var(--cor-borda);
   border-radius: var(--raio);
-  box-shadow: var(--sombra);
-  overflow: hidden;
 }
 
 .linha-estoque {
   display: grid;
   grid-template-columns: 2fr 1fr 1fr 1fr 1.2fr;
   align-items: center;
-  gap: var(--espaco);
-  padding: 14px calc(var(--espaco) * 2);
+  gap: 10px;
+  padding: 10px 12px;
   border-bottom: 1px solid var(--cor-borda);
-  color: var(--cor-texto);
+  font-size: var(--texto-sm);
 }
 
 .linha-estoque:last-child {
   border-bottom: none;
 }
 
+.linha-estoque > * {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
 .linha-estoque.cabecalho {
-  background: var(--cor-fundo);
+  background: #fafafa;
   color: var(--cor-texto-suave);
-  font-size: var(--texto-sm);
-  font-weight: 600;
+  font-size: var(--texto-xs);
+  font-weight: 500;
   text-transform: uppercase;
 }
 
@@ -119,48 +127,46 @@
   font-weight: 600;
 }
 
-/* ===== Botões de ação da linha ===== */
+/* ===== Botões da linha ===== */
 .acoes-linha {
   display: flex;
+  flex-wrap: wrap;
   gap: 8px;
 }
 
 .btn-acao {
-
-border: none;
+  padding: 4px 8px 4px 0;
+  border: none;
   background: transparent;
-  color: var(--cor-texto);
   font-size: var(--texto-sm);
-  padding-left: 10px;
+  cursor: pointer;
 }
 
 .btn-acao:hover {
-border: none;
   color: var(--cor-principal);
 }
 
 .btn-acao.perigo:hover {
-border: none;
   color: var(--cor-ocupada);
 }
 
-/* ===== Tablet em pé / telas menores ===== */
-@media (max-width: 800px) {
+/* ===== Telas menores ===== */
+@media (max-width: 1000px) {
+  .acoes-estoque,
   .campo-busca {
     width: 100%;
   }
 
-  .acoes-estoque {
-    width: 100%;
- 
-    align-items: center;
+  .tabela-estoque {
+    padding: 6px;
   }
 
   .linha-estoque {
-    grid-template-columns: 1.5fr 1fr 1fr;
+    grid-template-columns: 1.5fr 1fr 1.2fr;
+    padding: 10px 6px;
   }
 
-  /* esconde categoria e preço no aperto */
+  /* Esconde categoria e preço */
   .linha-estoque > :nth-child(2),
   .linha-estoque > :nth-child(3) {
     display: none;

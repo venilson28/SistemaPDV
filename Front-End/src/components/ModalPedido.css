@@ -1,388 +1,406 @@
-/* ===== Fundo escuro atrás do modal ===== */
+/* ===== Fundo atrás do modal ===== */
 .overlay-modal {
   position: fixed;
   inset: 0;
-  background: rgba(0, 0, 0, 0.6);
-  backdrop-filter: blur(4px);
+  z-index: 1000;
   display: flex;
   justify-content: center;
   align-items: center;
-  z-index: 1000;
-  padding: var(--espaco);
-  box-sizing: border-box;
+  padding: 14px;
+  background: rgba(0, 0, 0, 0.5);
 }
 
-/* ===== Janela do modal ===== */
+/* ===== Janela ===== */
 .modal-pedido {
+  display: flex;
+  flex-direction: column;
   width: 100%;
   max-width: 1100px;
   height: 85vh;
+  height: 85dvh;
+  overflow: hidden;
   background: var(--cor-fundo);
   border: 1px solid var(--cor-borda);
   border-radius: var(--raio);
-  display: flex;
-  flex-direction: column;
-  overflow: hidden;
-  box-sizing: border-box;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
 }
 
 /* ===== Cabeçalho ===== */
-.header-pedido {
+.modal-pedido .header-pedido {
+  flex-shrink: 0;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: calc(var(--espaco) * 1.5);
-  padding: calc(var(--espaco) * 1.5) calc(var(--espaco) * 2.5);
+  gap: 14px;
+  padding: 12px 20px;
+  background: var(--cor-card);
   border-bottom: 1px solid var(--cor-borda);
 }
 
-.header-pedido h3 {
-  margin: 0;
-  color: var(--cor-texto);
+.modal-pedido .header-pedido h3 {
+  font-size: var(--texto-xl);
+  font-weight: 600;
 }
 
-.header-pedido h4 {
-  margin: 2px 0 0;
-  font-weight: 500;
+.modal-pedido .header-pedido h4 {
+  margin-top: 2px;
+  font-size: var(--texto-sm);
+  font-weight: 400;
   color: var(--cor-texto-suave);
 }
 
-.acoes-direita {
+.modal-pedido .acoes-direita {
   display: flex;
   align-items: center;
-  gap: var(--espaco);
+  gap: 10px;
 }
 
-.input-cliente {
+.modal-pedido .input-cliente {
   width: 260px;
-  padding: 10px 14px;
-  border: 1px solid var(--cor-borda);
-  border-radius: var(--raio);
+  max-width: 100%;
+  min-width: 0;
+  font-size: var(--texto-md);
   background: var(--cor-card);
-  color: var(--cor-texto);
+  border: 1px solid var(--cor-borda-campo);
   outline: none;
 }
 
-.input-cliente::placeholder {
+.modal-pedido .input-cliente::placeholder {
   color: var(--cor-texto-suave);
 }
 
-.input-cliente:focus {
-  border-color: var(--cor-principal);
+.modal-pedido .input-cliente:focus {
+  border-color: var(--primary-600);
+  box-shadow: 0 0 0 1px var(--primary-600);
 }
 
-.btn-close {
-  width: 40px;
-  height: 40px;
-  border: none;
+.modal-pedido .btn-close {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  font-weight: 600;
+  background: var(--cor-card);
+  border: 1px solid var(--cor-borda-campo);
   border-radius: var(--raio);
-  background: var(--cor-principal);
-  color: #fff;
-  font-weight: 700;
 }
 
-.btn-close:hover {
-  filter: brightness(0.9);
+.modal-pedido .btn-close:hover {
+  color: var(--cor-ocupada);
+  border-color: var(--cor-ocupada);
 }
 
 /* ===== Corpo ===== */
-.body-pedido {
+.modal-pedido .body-pedido {
   flex: 1;
   display: flex;
-  gap: calc(var(--espaco) * 2);
-  padding: calc(var(--espaco) * 2) calc(var(--espaco) * 2.5);
+  gap: 14px;
   min-height: 0;
-  box-sizing: border-box;
+  padding: 14px;
 }
 
-.itens-pedido {
+.modal-pedido .itens-pedido {
   flex: 1;
   display: flex;
   flex-direction: column;
-  gap: calc(var(--espaco) * 2);
+  gap: 14px;
   min-width: 0;
-}
-
-/* ===== Menu de categorias: sem borda, só links ===== */
-.menu-categorias {
-  align-self: stretch;
-  border: none;
-  background: transparent;
-  padding: 0;
-}
-
-.menu-categorias ul {
-  list-style: none;
-  display: flex;
-  gap: var(--espaco);
-  margin: 0;
-  padding: 0;
-  width: 100%;
-}
-
-.menu-categorias li {
-  flex: 1;
-}
-
-.menu-categorias button {
-  width: 100%;
-  border: none;
-  background: transparent;
-  padding: 10px 18px;
-  border-radius: var(--raio);
-  font-weight: 500;
-  color: var(--cor-texto);
-  transition: background-color 0.2s, box-shadow 0.2s;
-}
-
-.menu-categorias button:hover {
-  background: var(--cor-card);
-}
-
-/* ativo "flutuando" */
-.menu-categorias button.active {
-  background: var(--cor-principal);
-  color: #fff;
-  font-weight: 600;
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.18);
-}
-
-/* ===== Cards de produtos ===== */
-.conteudo-categoria {
-  flex: 1;
-  overflow-y: auto;
   min-height: 0;
-  padding: 4px 6px 4px 0;
-  scrollbar-width: thin;
 }
 
-.lista-itens {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
-  gap: var(--espaco);
-}
-
-.card-item {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  text-align: left;
-  gap: 6px;
-  padding: calc(var(--espaco) * 1.5);
+/* ===== Categorias ===== */
+.modal-pedido .menu-categorias {
+  flex-shrink: 0;
+  padding: 6px;
   background: var(--cor-card);
   border: 1px solid var(--cor-borda);
   border-radius: var(--raio);
-  box-shadow: var(--sombra);
-  color: var(--cor-texto);
-  transition: transform 0.15s, border-color 0.15s;
 }
 
-.card-item:hover {
-  border-color: var(--cor-principal);
-  transform: translateY(-2px);
+.modal-pedido .menu-categorias ul {
+  display: flex;
+  gap: 6px;
 }
 
-.card-item:active {
-  transform: scale(0.97);
-}
-
-.card-item h4 {
-  margin: 0;
-  color: var(--cor-texto);
-}
-
-.card-item p {
-  margin: 0;
+.modal-pedido .menu-categorias li {
   flex: 1;
-  color: var(--cor-texto-suave);
-  font-size: var(--texto-sm);
 }
 
-.card-item span {
+.modal-pedido .menu-categorias button {
+  width: 100%;
+  height: 40px;
+  padding: 0 8px;
+  font-size: var(--texto-md);
+  font-weight: 500;
+  background: transparent;
+  border: none;
+  border-radius: var(--raio);
+}
+
+.modal-pedido .menu-categorias button:hover {
+  background: var(--primary-50);
+}
+
+.modal-pedido .menu-categorias button.active {
+  color: white;
+  font-weight: 600;
+  background: var(--primary-800);
+}
+
+/* ===== Produtos ===== */
+.modal-pedido .conteudo-categoria {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 14px;
+  scrollbar-width: thin;
+  background: var(--cor-card);
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio);
+}
+
+.modal-pedido .lista-itens {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 10px;
+}
+
+.modal-pedido .card-item {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  min-height: 110px;
+  padding: 12px;
+  text-align: left;
+  background: var(--cor-card);
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio);
+}
+
+.modal-pedido .card-item:hover {
+  background: var(--primary-50);
+  border-color: var(--primary-600);
+}
+
+.modal-pedido .card-item:active {
+  background: var(--primary-100);
+}
+
+.modal-pedido .card-item h4 {
+  font-size: var(--texto-md);
+  font-weight: 600;
+}
+
+.modal-pedido .card-item p {
+  flex: 1;
+  font-size: var(--texto-sm);
+  color: var(--cor-texto-suave);
+}
+
+.modal-pedido .card-item span {
+  font-size: var(--texto-lg);
   font-weight: 700;
   color: var(--cor-principal);
 }
 
-/* ===== Resumo do pedido (direita) ===== */
-.resumo-pedido {
-  width: 340px;
+/* ===== Resumo do pedido ===== */
+.modal-pedido .resumo-pedido {
   flex-shrink: 0;
   display: flex;
   flex-direction: column;
+  width: 340px;
+  min-height: 0;
+  padding: 14px;
   background: var(--cor-card);
   border: 1px solid var(--cor-borda);
   border-radius: var(--raio);
-  box-shadow: var(--sombra);
-  padding: calc(var(--espaco) * 1.5);
-  box-sizing: border-box;
-  min-height: 0;
 }
 
-.titulo-resumo {
-  margin: 0 0 var(--espaco);
-  color: var(--cor-texto);
+.modal-pedido .titulo-resumo {
+  margin-bottom: 10px;
+  font-size: var(--texto-lg);
+  font-weight: 600;
 }
 
-.lista-resumo {
+.modal-pedido .lista-resumo {
   flex: 1;
-  overflow-y: auto;
   display: flex;
   flex-direction: column;
-  gap: var(--espaco);
   min-height: 0;
+  overflow-y: auto;
   scrollbar-width: thin;
 }
 
-.vazio {
+.modal-pedido .vazio {
   margin: auto;
-  color: var(--cor-texto-suave);
   text-align: center;
+  color: var(--cor-texto-suave);
 }
 
-.item-resumo {
+.modal-pedido .item-resumo {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: var(--espaco);
-  padding: var(--espaco) calc(var(--espaco) * 1.2);
-  background: var(--cor-fundo);
-  border: 1px solid var(--cor-borda);
-  border-radius: var(--raio);
+  gap: 10px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--cor-borda);
 }
 
-.item-info {
+.modal-pedido .item-info {
   display: flex;
   flex-direction: column;
   min-width: 0;
 }
 
-.item-nome {
-  margin: 0;
+.modal-pedido .item-nome {
   font-weight: 600;
-  color: var(--cor-texto);
 }
 
-.item-preco {
+.modal-pedido .item-preco {
   font-size: var(--texto-sm);
   color: var(--cor-texto-suave);
 }
 
-.item-controles {
+.modal-pedido .item-controles {
+  flex-shrink: 0;
   display: flex;
   align-items: center;
   gap: 6px;
-  flex-shrink: 0;
 }
 
-.btn-qtd {
-  width: 30px;
-  height: 30px;
-  border: none;
+.modal-pedido .btn-qtd,
+.modal-pedido .btn-remover {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  background: var(--cor-card);
+  border: 1px solid var(--cor-borda-campo);
   border-radius: var(--raio);
-  background: var(--cor-principal);
-  color: #fff;
-  font-size: 1.1rem;
+}
+
+.modal-pedido .btn-qtd {
+  font-size: var(--texto-lg);
   font-weight: 700;
-  line-height: 1;
 }
 
-.btn-qtd:active {
-  transform: scale(0.9);
+.modal-pedido .btn-qtd:hover {
+  background: var(--primary-50);
+  border-color: var(--primary-600);
 }
 
-.qtd {
+.modal-pedido .btn-remover {
+  color: var(--cor-ocupada);
+  border-color: transparent;
+}
+
+.modal-pedido .btn-remover:hover {
+  background: #fef2f2;
+}
+
+.modal-pedido .qtd {
   min-width: 22px;
   text-align: center;
   font-weight: 700;
-  color: var(--cor-texto);
-}
-
-.btn-remover {
-  width: 30px;
-  height: 30px;
-  border: none;
-  border-radius: var(--raio);
-  background: transparent;
-}
-
-.btn-remover:hover {
-  background: var(--cor-borda);
 }
 
 /* ===== Total ===== */
-.total {
+.modal-pedido .total {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-top: var(--espaco);
-  padding-top: var(--espaco);
-  border-top: 1px dashed var(--cor-borda);
+  margin-top: 10px;
+  padding-top: 12px;
+  border-top: 1px solid var(--cor-borda);
 }
 
-.total h4,
-.total p {
-  margin: 0;
+.modal-pedido .total h4 {
   font-size: var(--texto-lg);
-  font-weight: 700;
-  color: var(--cor-texto);
+  font-weight: 600;
 }
 
-/* ===== Botões de ação ===== */
-.acoes-pedido {
+.modal-pedido .total p {
+  font-size: var(--texto-2xl);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ===== Ações ===== */
+.modal-pedido .acoes-pedido {
   display: flex;
   flex-direction: column;
   gap: 8px;
-  margin-top: var(--espaco);
+  margin-top: 12px;
 }
 
-.btn-cozinha,
-.btn-finalizar {
+.modal-pedido .btn-cozinha,
+.modal-pedido .btn-finalizar {
   width: 100%;
-  padding: 14px;
-  border: none;
+  min-height: var(--altura-controle);
+  padding: 0 14px;
+  font-size: var(--texto-md);
+  font-weight: 600;
   border-radius: var(--raio);
-  font-weight: 700;
-  transition: filter 0.15s, transform 0.1s, background-color 0.15s;
 }
 
-.btn-cozinha {
-  background: var(--cor-principal);
-  color: #fff;
+.modal-pedido .btn-cozinha {
+  color: white;
+  background: var(--primary-700);
+  border: 1px solid var(--primary-700);
 }
 
-.btn-cozinha:hover {
-  filter: brightness(0.9);
+.modal-pedido .btn-cozinha:hover {
+  background: var(--primary-800);
 }
 
-.btn-finalizar {
-  background: transparent;
+.modal-pedido .btn-finalizar {
   color: var(--cor-ocupada);
-  border: 2px solid var(--cor-ocupada);
+  background: var(--cor-card);
+  border: 1px solid var(--cor-ocupada);
 }
 
-.btn-finalizar:hover {
+.modal-pedido .btn-finalizar:hover {
+  color: white;
   background: var(--cor-ocupada);
-  color: #fff;
 }
 
-.btn-cozinha:active,
-.btn-finalizar:active {
-  transform: scale(0.97);
+.modal-pedido button:focus-visible {
+  outline: 2px solid var(--primary-600);
+  outline-offset: 1px;
 }
 
-/* ===== Tablet em pé / telas menores ===== */
+/* ===== Telas menores ===== */
 @media (max-width: 800px) {
-  .body-pedido {
+  .modal-pedido .body-pedido {
     flex-direction: column;
     overflow-y: auto;
   }
 
-  .resumo-pedido {
-    width: 100%;
-    max-height: 40%;
+  .modal-pedido .itens-pedido {
+    flex: none;
   }
 
-  .input-cliente {
+  .modal-pedido .conteudo-categoria {
+    flex: none;
+    max-height: 320px;
+  }
+
+  .modal-pedido .resumo-pedido {
+    width: 100%;
+    min-height: 360px;
+  }
+
+  .modal-pedido .input-cliente {
     width: 180px;
   }
 }
+
+@media (max-width: 550px) {
+  .modal-pedido .header-pedido {
+    flex-wrap: wrap;
+  }
+
+  .modal-pedido .menu-categorias ul {
+    flex-wrap: wrap;

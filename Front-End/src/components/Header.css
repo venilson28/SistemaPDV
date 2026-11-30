@@ -1,139 +1,55 @@
 .header {
   position: fixed;
-  top: 0; /* Modifiquei para colar no topo. Se quiser espaço, volte para var(--espaco) */
-  left: 0; /* Começa exatamente no canto esquerdo da tela */
-  width: 100%; /* Ocupa toda a tela */
-  height: var(--altura-header);
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: var(--largura-menu);
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
   z-index: 100;
-
-  display: flex;
-  align-items: center;
-  gap: var(--espaco);
-
-  padding: 20px 60px; /* Ajustei o padding para não ficar gigante na altura */
-
-  box-sizing: border-box; /* Garante que o padding não faça o 100% vazar da tela */
+  background: var(--primary-950);
+  border-right: 1px solid #262626;
+  line-height: 1.5;
 }
 
-.boas-vindas {
+.menu-marca {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 12.25px 14px;
+  border-bottom: 1px solid #262626;
+  color: #fff;
+}
+.menu-marca svg { flex-shrink: 0; }
+.menu-marca div { line-height: 1.25; }
+.menu-titulo { font-size: 14px; font-weight: 600; }
+.menu-subtitulo { font-size: 11px; color: var(--primary-300); }
+
+.menu-nav {
   display: flex;
   flex-direction: column;
-  justify-content: center;
-  align-items: flex-start;
-  margin-right: auto;
+  padding: 7px 0;
 }
 
-.tempo {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: flex-start;
-  padding: 0px 15px;
-}
-.pm{
-  font-size: 0.70rem !important;
-
-}
-
-.adm {
+.menu-link {
   display: flex;
   align-items: center;
-  gap: var(--espaco);
+  gap: 8.75px;
+  padding: 8.75px 14px;
+  font-size: 13px;
+  color: var(--primary-200);
+  transition: background-color 0.15s, color 0.15s;
 }
+.menu-link:hover { background: var(--primary-900); color: #fff; }
+.menu-link.active { background: var(--primary-800); color: #fff; font-weight: 500; }
+.menu-link:focus-visible { outline: 2px solid var(--primary-300); outline-offset: -2px; }
 
-.nome-adm {
-  display: flex;
-  flex-direction: column;
+.menu-rodape {
+  margin-top: auto;
+  padding: 10.5px 14px;
+  border-top: 1px solid #262626;
+  line-height: 17.5px;
+  color: var(--primary-300);
 }
-
-.nome-adm p:first-child {
-  color: var(--cor-texto);
-  font-weight: 600;
-}
-
-.img {
-  width: 43px;
-  height: 43px;
-  flex-shrink: 0;
-  border-radius: 50%;
-  background-color: var(--cor-principal);
-  color: #ffffff;
-  font-size: var(--texto-md);
-  font-weight: 700;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-
-
-}
-.navegacao {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  margin-right: auto; /* Empurra a navegação para a esquerda */
-  border:solid 1px var(--cor-borda);
-  border-radius: 20px;
-  padding: 12px 6px;
-
-  background-color: var(--cor-fundo);
-
-}
-ul {
-  list-style: none;
-  display: flex;
- 
-  margin: 0;
-  padding: 0;
-gap:var(--espaco);
-}
-li {
-  margin: 0;
-}
-a{
-  text-decoration: none;
-  color: var(--cor-texto);
-    font-weight: 500;
-  padding: 10px 18px;
-}
-
-ul li a.active {
-background-color: var(--cor-principal);
-color: rgb(247, 245, 245);
-  font-weight: 600;
-border-radius: 20px;
-  padding: 8px 14px;
-}
-
-
-/* celular: esconde a data e o cargo para caber tudo */
-@media (max-width: 600px) {
-  .tempo,
-  .nome-adm p:last-child {
-    display: none;
-  }
-}
-
-/* Tablet: só o menu de links vai para baixo */
-@media (max-width: 1024px) {
-  .navegacao {
-    position: fixed;
-    bottom: 0;
-    left: 0;
-    right: 0;
-    margin-right: 0;
-    z-index: 100;
-
- 
-    border-bottom: none;
-    padding: 10px 6px calc(10px + env(safe-area-inset-bottom));
-    background-color: var(--cor-principal);
-    border-radius:0;
-    width: 100%;
-    height: 50px;
-  }
-
-  .navegacao ul {
-    width: 100%;
-    justify-content: space-around;
-  }
-}
+.menu-rodape p { font-size: 11px; }

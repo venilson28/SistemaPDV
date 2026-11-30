@@ -1,19 +1,30 @@
 import './CardMesa.css';
+import { ArrowRight, UtensilsCrossed } from 'lucide-react';
 
-// 1. Adicione o 'onClick' aqui nos parâmetros
-export function CardMesa({ numero, status, onClick }) {
+export function CardMesa({ numero, status = 'livre', onClick }) {
+  // "Ocupada" vira "ocupada"; "Aguardando pagamento" vira "aguardando-pagamento"
+  const classe = status.toLowerCase().trim().replace(/\s+/g, '-');
 
-    return (
-        /* 2. Coloque o onClick={onClick} aqui na div principal */
-        <div className="card-mesa" onClick={onClick}>
-            <div className="card-mesa-header">
-                <h3>Mesa {numero}</h3>
-                <span className="status">{status}</span>
-            </div>
-            <div className="card-mesa-body">
-       
-            </div>
-        </div>
-    );
+  return (
+    <button type="button" className={`card-mesa ${classe}`} onClick={onClick}>
+      <span className="card-mesa-header">
+        <span className="card-mesa-icone">
+          <UtensilsCrossed size={20} />
+        </span>
+        <span className="status">{status}</span>
+      </span>
+
+      <span className="card-mesa-body">
+        <span className="card-mesa-rotulo">Mesa</span>
+        <span className="card-mesa-numero">{numero}</span>
+      </span>
+
+      <span className="card-mesa-rodape">
+        {classe === 'livre' ? 'Abrir pedido' : 'Ver mesa'}
+        <ArrowRight size={16} />
+      </span>
+    </button>
+  );
 }
+
 export default CardMesa;

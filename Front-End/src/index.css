@@ -1,23 +1,39 @@
 /* ============ VARIÁVEIS ============ */
 :root {
   /* cores */
-  --cor-principal: #0e7490;
-  --cor-principal-escura: #155e75;
+  --cor-principal: #234a51;
+  --cor-principal-escura: #10282d;
   --cor-destaque: #ea8a1a;
-  --cor-fundo: #f4f6f8;
+  --cor-fundo: #f5f5f5;
   --cor-card: #ffffff;
-  --cor-texto: #1e293b;
-  --cor-texto-suave: #64748b;
-  --cor-borda: #e2e8f0;
+  --cor-texto: #262626;
+  --cor-texto-suave: #737373;
+  --cor-borda: #e5e5e5;
+  --cor-borda-campo: #d4d4d4;
   --cor-icone: #0e7490;
   --cor-icone-hover: #ea8a1a;
   --cor-icone-ativo: #ffffff;
-  --sombra: 0 1px 3px rgba(15, 23, 42, 0.08);
+  --sombra: none;
 
-    /* controles (botões, campos de busca, inputs) */
-  --altura-controle: 35px;
-  --padding-controle: 0 14px;
 
+--primary-50: #f0f7f7;
+--primary-100: #d9ecec;
+--primary-200: #b5d9da;
+--primary-300: #86c0c3;
+--primary-400: #57a2a8;
+--primary-500: #3a878f;
+--primary-600: #2f6f78;
+--primary-700: #285a62;
+--primary-800: #234a51;
+--primary-900: #1e3d43;
+--primary-950: #10282d;
+
+
+
+
+  /* controles */
+  --altura-controle: 36px;
+  --padding-controle: 0 10px;
 
   /* status */
   --cor-livre: #106966;
@@ -26,59 +42,25 @@
 
   /* layout */
   --espaco: 10px;
-  --largura-menu: 70px;
+  --largura-menu: 168px;
   --altura-header: 100px;
-  --raio: 8px;
-    --margem-pagina: 50px;
+--raio: 5px;
+  --margem-pagina: 18px;
 
   /* fonte */
-  --fonte: 'Inter', system-ui, -apple-system, 'Segoe UI', Arial, sans-serif;
+--fonte: 'Segoe UI', Tahoma, Arial, system-ui, sans-serif;
 
-  /* tamanhos de texto (fluidos: mínimo, ideal, máximo) */
-  --texto-xs: clamp(0.70rem, 0.66rem + 0.20vw, 0.80rem);
-  --texto-sm: clamp(0.80rem, 0.76rem + 0.25vw, 0.90rem);
-  --texto-md: clamp(0.80rem, 0.775rem + 0.20vw, 0.80rem);
-  --texto-lg: clamp(1.05rem, 0.95rem + 0.50vw, 1.30rem);
-  --texto-xl: clamp(1.30rem, 1.10rem + 1.00vw, 1.40rem);
-  --texto-2xl: clamp(1.60rem, 1.30rem + 1.50vw, 2.40rem);
+
+  /* tamanhos de texto */
+  --texto-xs: 11px;
+  --texto-sm: 12px;
+  --texto-md: 13px;
+  --texto-lg: 14px;
+  --texto-xl: 15px;
+  --texto-2xl: 20px;
 }
-
-/* ============ TAMANHO BASE POR TELA ============ */
 html {
   font-size: 14px;
-  /* celular */
-}
-
-@media (min-width: 768px) {
-
-  /* tablet */
-  html {
-    font-size: 15px;
-  }
-}
-
-@media (min-width: 1024px) {
-
-  /* notebook */
-  html {
-    font-size: 16px;
-  }
-}
-
-@media (min-width: 1440px) {
-
-  /* monitor grande */
-  html {
-    font-size: 17px;
-  }
-}
-
-@media (min-width: 1920px) {
-
-  /* tela full HD+ / TV */
-  html {
-    font-size: 19px;
-  }
 }
 
 /* ============ RESET ============ */
@@ -93,8 +75,7 @@ body,
 #root {
   width: 100%;
   height: 100%;
-  overflow: hidden;
-  /* só o .conteudo rola */
+  overflow: hidden; /* só o .conteudo rola */
 }
 
 body {
@@ -107,39 +88,18 @@ body {
 }
 
 /* ============ TÍTULOS E TEXTOS ============ */
-h1 {
-  font-size: var(--texto-2xl);
-  font-weight: 700;
-}
-
-h2 {
-  font-size: var(--texto-xl);
-  font-weight: 600;
-}
-
-h3 {
-  font-size: var(--texto-lg);
-  font-weight: 600;
-}
-
-h4 {
-  font-size: var(--texto-md);
-  font-weight: 600;
-}
-
-p {
-  font-size: var(--texto-md);
-}
+h1 { font-size: var(--texto-2xl); font-weight: 700; }
+h2 { font-size: var(--texto-xl); font-weight: 600; }
+h3 { font-size: var(--texto-lg); font-weight: 600; }
+h4 { font-size: var(--texto-md); font-weight: 600; }
+p { font-size: var(--texto-md); }
 
 small {
   font-size: var(--texto-sm);
   color: var(--cor-texto-suave);
 }
 
-a {
-  color: inherit;
-  text-decoration: none;
-}
+a { color: inherit; text-decoration: none; }
 
 button,
 input,
@@ -150,14 +110,10 @@ textarea {
   color: var(--cor-texto);
 }
 
-button {
-  cursor: pointer;
-}
+button { cursor: pointer; }
+ul { list-style: none; }
 
-ul {
-  list-style: none;
-}
-/* ===== Padrão de controles: mesma altura em tudo ===== */
+/* ===== Padrão de controles ===== */
 .btn,
 .btn-adicionar,
 .btn-nova-mesa,
@@ -170,10 +126,8 @@ ul {
   height: var(--altura-controle);
   padding: var(--padding-controle);
   border-radius: var(--raio);
-  box-sizing: border-box;
 }
 
-/* botões: conteúdo centralizado */
 .btn-adicionar,
 .btn-nova-mesa,
 .btn-pedido {
@@ -183,7 +137,6 @@ ul {
   gap: 8px;
 }
 
-/* campo de busca: ícone + input lado a lado */
 .campo-busca {
   display: flex;
   align-items: center;
@@ -193,4 +146,53 @@ ul {
 .campo-busca input {
   height: 100%;
   padding: 0;
+}
+
+/* ===== Estilos da referência ===== */
+.input-padrao {
+  width: 100%;
+  height: 36px;
+  padding: 0 10px;
+  font-size: 13px;
+  background: #fff;
+  border: 1px solid var(--cor-borda-campo);
+  border-radius: 4px;
+  outline: none;
+}
+
+.input-padrao:focus {
+  border-color: var(--cor-principal);
+  box-shadow: 0 0 0 1px var(--cor-principal);
+}
+
+.input-padrao:disabled {
+  background: #f5f5f5;
+  color: #a3a3a3;
+}
+
+.rotulo {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 11px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.025em;
+  color: #737373;
+}
+
+/* Valores numéricos */
+.num {
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+input[type='number']::-webkit-outer-spin-button,
+input[type='number']::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+input[type='number'] {
+  -moz-appearance: textfield;
+  appearance: textfield;
 }
